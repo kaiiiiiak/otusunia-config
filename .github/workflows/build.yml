@@ -5,4 +5,4 @@ jobs:
   #   uses: petejohanson/zmk/.github/workflows/build-user-config.yml@core/zephyr-3.5-update
 
   build:
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
