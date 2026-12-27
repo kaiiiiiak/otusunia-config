@@ -6,124 +6,91 @@
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 
+/*
+ * otusunia symmetric keymap v2 (2026-12-28) - adjacent combos only
+ * Physical per hand: top 4 / mid 4 / bottom 2 (under mid cols 2-3)
+ * Left:  K T U E / S I A O / N SP   Right is mirror. Either hand alone
+ * can type Japanese. All combos are physically adjacent keys
+ * (2-key neighbours, or 3-key L-shaped clusters for rare letters).
+ *
+ * 2-key (left shown): K+T=BS T+U=R U+E=Y S+I=Z I+A=M A+O=L
+ *   K+S=G T+I=D U+A=H E+O=W I+N=J A+SP=Enter N+SP=half/full(GRAVE)
+ * 3-key L: K+T+S=C T+U+I=F U+E+A=Q E+O+A=B S+I+N=P I+A+N=V
+ *   A+O+SP=X I+N+SP=comma A+N+SP=period U+E+O=minus
+ * Palatalized sounds: consonant combo then Y combo (e.g. K, U+E, A = kya)
+ * SP hold=L2 numbers, N hold=L3 nav/symbols, L3 outer hold=L4 system.
+ * L1 mouse temp layer from trackball.
+ */
 
 / {
     combos {
         compatible = "zmk,combos";
-
-        g {
-            bindings = <&kp G>;
-            key-positions = <4 12>;
-            layers = <0>;
-        };
-
-        d {
-            bindings = <&kp D>;
-            key-positions = <13 5>;
-            layers = <0>;
-        };
-
-        j {
-            bindings = <&kp J>;
-            key-positions = <6 14>;
-            layers = <0>;
-        };
-
-        b {
-            bindings = <&kp B>;
-            key-positions = <13 18>;
-            layers = <0>;
-        };
-
-        w {
-            bindings = <&kp W>;
-            key-positions = <5 6>;
-            layers = <0>;
-        };
-
-        z {
-            bindings = <&kp Z>;
-            key-positions = <14 19>;
-            layers = <0>;
-        };
-
-        p {
-            bindings = <&kp P>;
-            key-positions = <13 14>;
-            layers = <0>;
-        };
-
-        f {
-            bindings = <&kp F>;
-            key-positions = <5 4>;
-            layers = <0>;
-        };
-
-        c {
-            bindings = <&kp C>;
-            key-positions = <13 12>;
-            layers = <0>;
-        };
-
-        v {
-            bindings = <&kp V>;
-            key-positions = <18 19>;
-            layers = <0>;
-        };
-
-        q {
-            bindings = <&kp L>;
-            key-positions = <4 12 18 13>;
-        };
-
-        l {
-            bindings = <&kp Q>;
-            key-positions = <13 14 6 5>;
-            layers = <0>;
-        };
-
-        btclr_all {
-            bindings = <&bt BT_CLR_ALL>;
-            key-positions = <12 13 14 15 18 19>;
-            layers = <0>;
-        };
-
-        outble2 {
-            bindings = <&out OUT_BLE>;
-            key-positions = <4 12 4 5 6 13 6 7 14 15>;
-            layers = <0>;
-        };
-
-        x {
-            bindings = <&kp X>;
-            key-positions = <14 13 18 19>;
-            layers = <0>;
-        };
-
-        lang2 {
-            bindings = <&kp LANGUAGE_2>;
-            key-positions = <0 8>;
-        };
+        bs_l { bindings = <&kp BACKSPACE>; key-positions = <0 1>; layers = <0>; timeout-ms = <60>; };
+        bs_r { bindings = <&kp BACKSPACE>; key-positions = <7 6>; layers = <0>; timeout-ms = <60>; };
+        r_l { bindings = <&kp R>; key-positions = <1 2>; layers = <0>; timeout-ms = <60>; };
+        r_r { bindings = <&kp R>; key-positions = <6 5>; layers = <0>; timeout-ms = <60>; };
+        y_l { bindings = <&kp Y>; key-positions = <2 3>; layers = <0>; timeout-ms = <60>; };
+        y_r { bindings = <&kp Y>; key-positions = <5 4>; layers = <0>; timeout-ms = <60>; };
+        z_l { bindings = <&kp Z>; key-positions = <8 9>; layers = <0>; timeout-ms = <60>; };
+        z_r { bindings = <&kp Z>; key-positions = <15 14>; layers = <0>; timeout-ms = <60>; };
+        m_l { bindings = <&kp M>; key-positions = <9 10>; layers = <0>; timeout-ms = <60>; };
+        m_r { bindings = <&kp M>; key-positions = <14 13>; layers = <0>; timeout-ms = <60>; };
+        l_l { bindings = <&kp L>; key-positions = <10 11>; layers = <0>; timeout-ms = <60>; };
+        l_r { bindings = <&kp L>; key-positions = <13 12>; layers = <0>; timeout-ms = <60>; };
+        g_l { bindings = <&kp G>; key-positions = <0 8>; layers = <0>; timeout-ms = <60>; };
+        g_r { bindings = <&kp G>; key-positions = <7 15>; layers = <0>; timeout-ms = <60>; };
+        d_l { bindings = <&kp D>; key-positions = <1 9>; layers = <0>; timeout-ms = <60>; };
+        d_r { bindings = <&kp D>; key-positions = <6 14>; layers = <0>; timeout-ms = <60>; };
+        h_l { bindings = <&kp H>; key-positions = <2 10>; layers = <0>; timeout-ms = <60>; };
+        h_r { bindings = <&kp H>; key-positions = <5 13>; layers = <0>; timeout-ms = <60>; };
+        w_l { bindings = <&kp W>; key-positions = <3 11>; layers = <0>; timeout-ms = <60>; };
+        w_r { bindings = <&kp W>; key-positions = <4 12>; layers = <0>; timeout-ms = <60>; };
+        j_l { bindings = <&kp J>; key-positions = <9 16>; layers = <0>; timeout-ms = <60>; };
+        j_r { bindings = <&kp J>; key-positions = <14 19>; layers = <0>; timeout-ms = <60>; };
+        enter_l { bindings = <&kp ENTER>; key-positions = <10 17>; layers = <0>; timeout-ms = <60>; };
+        enter_r { bindings = <&kp ENTER>; key-positions = <13 18>; layers = <0>; timeout-ms = <60>; };
+        hankaku_l { bindings = <&kp GRAVE>; key-positions = <16 17>; layers = <0>; timeout-ms = <60>; };
+        hankaku_r { bindings = <&kp GRAVE>; key-positions = <19 18>; layers = <0>; timeout-ms = <60>; };
+        c_l { bindings = <&kp C>; key-positions = <1 0 8>; layers = <0>; timeout-ms = <60>; };
+        c_r { bindings = <&kp C>; key-positions = <6 7 15>; layers = <0>; timeout-ms = <60>; };
+        f_l { bindings = <&kp F>; key-positions = <1 2 9>; layers = <0>; timeout-ms = <60>; };
+        f_r { bindings = <&kp F>; key-positions = <6 5 14>; layers = <0>; timeout-ms = <60>; };
+        q_l { bindings = <&kp Q>; key-positions = <2 3 10>; layers = <0>; timeout-ms = <60>; };
+        q_r { bindings = <&kp Q>; key-positions = <5 4 13>; layers = <0>; timeout-ms = <60>; };
+        b_l { bindings = <&kp B>; key-positions = <3 11 10>; layers = <0>; timeout-ms = <60>; };
+        b_r { bindings = <&kp B>; key-positions = <4 12 13>; layers = <0>; timeout-ms = <60>; };
+        p_l { bindings = <&kp P>; key-positions = <8 9 16>; layers = <0>; timeout-ms = <60>; };
+        p_r { bindings = <&kp P>; key-positions = <15 14 19>; layers = <0>; timeout-ms = <60>; };
+        v_l { bindings = <&kp V>; key-positions = <9 10 16>; layers = <0>; timeout-ms = <60>; };
+        v_r { bindings = <&kp V>; key-positions = <14 13 19>; layers = <0>; timeout-ms = <60>; };
+        x_l { bindings = <&kp X>; key-positions = <10 11 17>; layers = <0>; timeout-ms = <60>; };
+        x_r { bindings = <&kp X>; key-positions = <13 12 18>; layers = <0>; timeout-ms = <60>; };
+        comma_l { bindings = <&kp COMMA>; key-positions = <9 16 17>; layers = <0>; timeout-ms = <60>; };
+        comma_r { bindings = <&kp COMMA>; key-positions = <14 19 18>; layers = <0>; timeout-ms = <60>; };
+        period_l { bindings = <&kp PERIOD>; key-positions = <10 16 17>; layers = <0>; timeout-ms = <60>; };
+        period_r { bindings = <&kp PERIOD>; key-positions = <13 19 18>; layers = <0>; timeout-ms = <60>; };
+        minus_l { bindings = <&kp MINUS>; key-positions = <2 3 11>; layers = <0>; timeout-ms = <60>; };
+        minus_r { bindings = <&kp MINUS>; key-positions = <5 4 12>; layers = <0>; timeout-ms = <60>; };
+        btclr_all { bindings = <&bt BT_CLR_ALL>; key-positions = <0 1 8 16 7 6 15 19>; layers = <4>; };
+        outble { bindings = <&out OUT_BLE>; key-positions = <2 3 5 4>; layers = <4>; };
+        outusb { bindings = <&out OUT_USB>; key-positions = <9 10 14 13>; layers = <4>; };
     };
 
     behaviors {
-        mymt_behavior: mymt_behavior {
+        lt2: lt2 {
             compatible = "zmk,behavior-hold-tap";
-            label = "MYMT_BEHAVIOR";
-            bindings = <&kp>, <&kp>;
-
+            label = "LT2";
+            bindings = <&mo>, <&kp>;
             #binding-cells = <2>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <200>;
             flavor = "tap-preferred";
         };
-
-        mylt_behavior: mylt_behavior {
+        lt3: lt3 {
             compatible = "zmk,behavior-hold-tap";
-            label = "MYLT_BEHAVIOR";
+            label = "LT3";
             bindings = <&mo>, <&kp>;
-
             #binding-cells = <2>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <200>;
             flavor = "tap-preferred";
         };
     };
@@ -132,15 +99,10 @@
         compatible = "zmk,keymap";
 
         default_layer {
-            // ------------------------------------------------------------------------------------------
-            // | SW1 | SW2 | SW3 | SW4 | SW5 | SW6 | SW7 | SW8 |  
-            // | SW9 | SW10 | SW11 | SW12 | SW13 | SW14 | SW15 | SW16 |   
-            // ------------------------------------------------------------------------------------------
-
             bindings = <
-&kp LS(SPACE)           &kp MINUS  &kp U       &kp E  &kp K  &kp R               &kp Y  &kp BACKSPACE
-&mylt_behavior 2 SPACE  &kp I      &kp A       &kp O  &kp T  &mylt_behavior 4 N  &kp S  &mylt_behavior 3 ENTER
-                        &kp COMMA  &kp PERIOD                &kp M               &kp H
+&kp K  &kp T  &kp U  &kp E  &kp E  &kp U  &kp T  &kp K
+&kp S  &kp I  &kp A  &kp O  &kp O  &kp A  &kp I  &kp S
+       &lt3 3 N  &lt2 2 SPACE  &lt2 2 SPACE  &lt3 3 N
             >;
         };
 
@@ -154,25 +116,25 @@
 
         layer_2 {
             bindings = <
-&trans  &trans  &trans  &trans  &kp N1  &kp N2  &kp N3  &kp N4
-&trans  &trans  &trans  &trans  &kp N5  &kp N6  &kp N7  &kp N8
-        &trans  &trans                  &kp N9  &kp N0
+&kp N1  &kp N2  &kp N3  &kp N4  &kp N4  &kp N3  &kp N2  &kp N1
+&kp N5  &kp N6  &kp N7  &kp N8  &kp N8  &kp N7  &kp N6  &kp N5
+        &kp N9  &kp N0                  &kp N0  &kp N9
             >;
         };
 
         layer_3 {
             bindings = <
-&kp LS(LEFT_BRACKET)  &kp LS(RIGHT_BRACKET)  &kp EXCLAMATION  &kp QUESTION  &trans          &kp TAB         &kp DELETE       &trans
-&kp SLASH             &trans                 &trans           &kp UNDER     &kp LEFT_ARROW  &kp UP_ARROW    &kp LEFT_GUI     &trans
-                      &kp LA(N8)             &kp HASH                                       &kp DOWN_ARROW  &kp RIGHT_ARROW
+&mo 4  &kp TAB  &kp EXCLAMATION  &kp QUESTION  &kp QUESTION  &kp EXCLAMATION  &kp DELETE  &mo 4
+&kp LEFT_ARROW  &kp UP_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp RIGHT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW  &kp LEFT_ARROW
+        &kp ESC  &kp COMMA                  &kp COMMA  &kp ESC
             >;
         };
 
         layer_4 {
             bindings = <
-&trans  &trans  &kp LG(H)  &kp LG(TAB)    &kp LG(R)  &trans     &kp LG(O)  &kp LG(Z)
-&trans  &trans  &trans     &kp LG(SPACE)  &kp LG(V)  &trans     &kp LG(C)  &kp LG(LS(N3))
-        &trans  &trans                               &kp LG(A)  &kp LG(X)
+&bt BT_SEL 0  &bt BT_SEL 1  &kp LG(Z)  &kp LG(Y)  &kp LG(Y)  &kp LG(Z)  &bt BT_SEL 1  &bt BT_SEL 0
+&kp LG(C)  &kp LG(V)  &kp LG(X)  &kp LG(A)  &kp LG(A)  &kp LG(X)  &kp LG(V)  &kp LG(C)
+        &kp LANGUAGE_1  &kp LANGUAGE_2                  &kp LANGUAGE_2  &kp LANGUAGE_1
             >;
         };
     };
