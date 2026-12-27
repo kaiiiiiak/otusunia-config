@@ -23,7 +23,7 @@
  * L3 nav/edit, L4 shortcuts/system (from L3 outer keys, hold)
  */
 
-{
+/ {
     combos {
         compatible = "zmk,combos";
         h_l { bindings = <&kp H>; key-positions = <17 0>; layers = <0>; timeout-ms = <50>; };
