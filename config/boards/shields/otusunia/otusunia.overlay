@@ -83,25 +83,17 @@
     };
 };
 
-/* ---------- Pointing Device Wrapper ---------- */
- / {
-    pointing_device: pointing_device {
-        compatible = "zmk,pointing-device";
-        device = <&trackball>;
-    };
-};
-
 /* ---------- Input Listener + Temp Layer ---------- */
  / {
     trackball_listener: trackball_listener {
         compatible = "zmk,input-listener";
-        device = <&pointing_device>;
+        device = <&trackball>;
 
         /* トラックボール入力でレイヤー1を 2000ms 有効化 */
-        input-processors = <&zip_temp_layer 1 2000>;
+        input-processors = <&zip_temp_layer_otusunia 1 2000>;
     };
 
-    zip_temp_layer: zip_temp_layer {
+    zip_temp_layer_otusunia: zip_temp_layer_otusunia {
         compatible = "zmk,input-processor-temp-layer";
         #input-processor-cells = <2>;
 
